@@ -1,0 +1,10 @@
+# Fichiers système Mac
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+# Fichiers temporaires Office
+~$*
+# Logs
+*.log

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Message envoyé — Camille Cosson</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Sans+JP:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .merci {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            background-color: var(--color-paper);
+        }
+        .merci__kanji {
+            font-family: var(--font-jp);
+            font-size: 4rem;
+            font-weight: 200;
+            color: var(--color-accent-warm);
+            letter-spacing: 0.2em;
+            margin-bottom: 1.5rem;
+            opacity: 0.6;
+        }
+        .merci__title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            color: var(--color-dark);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        .merci__title em {
+            font-style: italic;
+            color: var(--color-accent-warm);
+        }
+        .merci__text {
+            font-size: 1rem;
+            color: var(--color-text-mid);
+            max-width: 480px;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+        .merci__line {
+            width: 40px;
+            height: 1px;
+            background-color: var(--color-accent-warm);
+            margin: 0 auto 2.5rem;
+        }
+        .merci__back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--color-dark);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+            padding-bottom: 2px;
+            transition: opacity 0.3s;
+        }
+        .merci__back:hover { opacity: 0.5; }
+        /* Compte à rebours */
+        .merci__countdown {
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            color: var(--color-text-light);
+            margin-top: 1.5rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav scrolled" id="nav">
+        <a href="index.html" class="nav__logo">Camille <span>Cosson</span></a>
+        <ul class="nav__links" id="navLinks">
+            <li><a href="index.html">Travail</a></li>
+            <li><a href="parcours.html">Parcours</a></li>
+            <li><a href="boutique.html">Acquérir</a></li>
+            <li><a href="cours.html">Ateliers</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <main class="merci">
+        <p class="merci__kanji">ありがとう</p>
+        <h1 class="merci__title">Message <em>reçu</em></h1>
+        <div class="merci__line"></div>
+        <p class="merci__text">
+            Merci pour votre message. Camille le lira avec attention
+            et vous répondra dans les meilleurs délais — généralement sous 48 heures.
+        </p>
+        <a href="index.html" class="merci__back">
+            ← Retour au site
+        </a>
+        <p class="merci__countdown" id="countdown">
+            Redirection automatique dans <span id="timer">8</span> secondes…
+        </p>
+    </main>
+
+    <script src="main.js"></script>
+    <script>
+        // Redirection automatique après 8 secondes
+        let secondes = 8;
+        const timerEl = document.getElementById('timer');
+        const interval = setInterval(() => {
+            secondes--;
+            if (timerEl) timerEl.textContent = secondes;
+            if (secondes <= 0) {
+                clearInterval(interval);
+                window.location.href = 'index.html';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

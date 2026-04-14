@@ -1,0 +1,126 @@
+# ============================================================
+# DECAP CMS — Configuration pour camillecosson.fr
+# Documentation : https://decapcms.org/docs/
+# ============================================================
+
+backend:
+  name: git-gateway          # Authentification via Netlify Identity
+  branch: main               # Branche Git à modifier
+
+# Stockage des médias uploadés par Camille
+media_folder: "images"
+public_folder: "images"
+
+# Interface en français
+locale: fr
+
+# ============================================================
+# COLLECTIONS — chaque collection = une section du site
+# ============================================================
+collections:
+
+  # ---------- 1. ŒUVRES (Boutique) ----------
+  - name: "oeuvres"
+    label: "Œuvres"
+    label_singular: "Œuvre"
+    folder: "_oeuvres"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{titre}} — {{categorie}} — {{prix}}"
+    fields:
+      - { label: "Titre", name: "titre", widget: "string" }
+      - label: "Catégorie"
+        name: "categorie"
+        widget: "select"
+        options:
+          - { label: "Tirage argentique", value: "tirages" }
+          - { label: "Céramique", value: "ceramiques" }
+          - { label: "Sur mesure", value: "sur-commande" }
+      - { label: "Image", name: "image", widget: "image" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Format / Dimensions", name: "format", widget: "string", required: false }
+      - { label: "Prix", name: "prix", widget: "string", hint: "Ex: 250 € ou Sur demande" }
+      - label: "Disponibilité"
+        name: "disponibilite"
+        widget: "select"
+        options:
+          - { label: "Disponible", value: "available" }
+          - { label: "Vendu", value: "sold" }
+          - { label: "Sur demande", value: "on-demand" }
+      - { label: "Édition limitée (nombre)", name: "edition", widget: "number", required: false }
+      - { label: "Lien Stripe", name: "stripe_url", widget: "string", required: false, hint: "URL Payment Link Stripe" }
+
+  # ---------- 2. ATELIERS ----------
+  - name: "ateliers"
+    label: "Ateliers"
+    label_singular: "Atelier"
+    folder: "_ateliers"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Titre", name: "titre", widget: "string" }
+      - { label: "Sous-titre", name: "sous_titre", widget: "string" }
+      - { label: "Image de couverture", name: "image", widget: "image" }
+      - { label: "Description courte", name: "description_courte", widget: "text" }
+      - { label: "Description complète", name: "description", widget: "markdown" }
+      - { label: "Durée", name: "duree", widget: "string", hint: "Ex: 3 heures" }
+      - { label: "Nombre de participants max", name: "participants", widget: "number" }
+      - { label: "Prix", name: "prix", widget: "string" }
+      - label: "Places disponibles (%)"
+        name: "places_pct"
+        widget: "number"
+        min: 0
+        max: 100
+        hint: "0 = complet, 100 = toutes les places libres"
+      - { label: "Lien paiement Stripe", name: "stripe_url", widget: "string", required: false }
+      - label: "Badge"
+        name: "badge"
+        widget: "select"
+        options: ["Initiation", "Immersion", "Sur mesure", "Complet"]
+
+  # ---------- 3. EXPOSITIONS & RÉSIDENCES (Parcours) ----------
+  - name: "expositions"
+    label: "Expositions & Résidences"
+    label_singular: "Exposition"
+    folder: "_expositions"
+    create: true
+    slug: "{{annee}}-{{slug}}"
+    summary: "{{annee}} — {{titre}}"
+    fields:
+      - { label: "Titre", name: "titre", widget: "string" }
+      - { label: "Année", name: "annee", widget: "number" }
+      - label: "Type"
+        name: "type"
+        widget: "select"
+        options:
+          - { label: "Exposition personnelle", value: "solo" }
+          - { label: "Exposition collective", value: "collective" }
+          - { label: "Résidence artistique", value: "residence" }
+          - { label: "Diplôme / Formation", value: "diplome" }
+          - { label: "Workshop / Transmission", value: "workshop" }
+      - { label: "Lieu", name: "lieu", widget: "string" }
+      - { label: "Ville / Pays", name: "ville", widget: "string" }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - { label: "Image", name: "image", widget: "image", required: false }
+
+  # ---------- 4. TEXTE DE PRÉSENTATION ----------
+  - name: "parametres"
+    label: "Textes & Paramètres"
+    files:
+      - label: "Page d'accueil"
+        name: "accueil"
+        file: "_data/accueil.yml"
+        fields:
+          - { label: "Titre hero", name: "hero_titre", widget: "string" }
+          - { label: "Description courte", name: "hero_desc", widget: "text" }
+          - { label: "Citation mise en avant", name: "citation", widget: "text" }
+          - { label: "Auteur de la citation", name: "citation_auteur", widget: "string" }
+
+      - label: "Informations de contact"
+        name: "contact"
+        file: "_data/contact.yml"
+        fields:
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "Téléphone", name: "telephone", widget: "string" }
+          - { label: "Adresse / Lieu", name: "adresse", widget: "string" }
+          - { label: "Instagram", name: "instagram", widget: "string", required: false }

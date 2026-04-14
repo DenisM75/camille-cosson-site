@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Camille Cosson — Ateliers & Transmission. Expériences exclusives de céramique, danse, performance et arts contemplatifs.">
+    <title>Ateliers — Camille Cosson</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Sans+JP:wght@200;300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .cours__places-bar { width:100%; height:2px; background-color:var(--color-line); margin-bottom:0.4rem; overflow:hidden; }
+        .cours__places-fill { height:100%; width:0; background-color:var(--color-accent-warm); transition:width 1.4s cubic-bezier(0.22,1,0.36,1); }
+        .cours__places-text { font-size:0.62rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--color-accent-warm); }
+        .cours__lieu-grid { max-width:var(--max-width); margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+        .cours__lieu-card {
+            padding:2.5rem 2rem; background-color:var(--color-white);
+            border: none; position:relative; overflow:hidden;
+            transition: all 0.5s cubic-bezier(0.22,1,0.36,1);
+        }
+        .cours__lieu-card::before {
+            content:''; position:absolute; bottom:0; left:0; width:100%; height:3px;
+            background-color:var(--color-accent-warm); transform:scaleX(0); transform-origin:left;
+            transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+        }
+        .cours__lieu-card:hover::before { transform:scaleX(1); }
+        .cours__lieu-card:hover { box-shadow: var(--shadow-md); }
+        .cours__lieu-card p { font-family:var(--font-heading); font-size:0.92rem; font-style:italic; line-height:1.75; margin-bottom:1rem; color:var(--color-text-mid); }
+        .cours__lieu-card cite { font-size:0.65rem; font-style:normal; color:var(--color-accent-warm); letter-spacing:0.14em; text-transform:uppercase; }
+        @media(max-width:900px) { .cours__lieu-grid { grid-template-columns:1fr; max-width:520px; } }
+    </style>
+</head>
+<body>
+
+    <nav class="nav scrolled" id="nav">
+        <a href="index.html" class="nav__logo">Camille <span>Cosson</span></a>
+        <ul class="nav__links" id="navLinks">
+            <li><a href="index.html">Travail</a></li>
+            <li><a href="parcours.html">Parcours</a></li>
+            <li><a href="boutique.html">Acquérir</a></li>
+            <li><a href="cours.html" class="nav__link--active">Ateliers</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <!-- HERO IMMERSIF -->
+    <div class="shop__fullbleed" style="height:60vh;">
+        <img src="images/camille-portrait-2.jpg" alt="Camille Cosson — Transmission" loading="eager">
+        <div class="shop__fullbleed-text">
+            <p>Transmission</p>
+            <h3>Ralentir, écouter, transformer</h3>
+        </div>
+    </div>
+
+    <!-- INTRO -->
+    <section class="section">
+        <div class="cours__hero">
+            <div class="cours__hero-visual reveal" style="overflow:hidden; border-radius:4px;">
+                <img src="images/potters-hands-3.jpg" alt="Mains modelant l'argile — atelier céramique" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="cours__hero-text reveal">
+                <h3>Transmettre par <em>le geste et le silence</em></h3>
+                <p>
+                    Mes ateliers ne sont pas des cours. Ce sont des espaces d'attention —
+                    des temps suspendus où le geste, la matière et le corps deviennent
+                    les vecteurs d'une écoute de soi et des autres.
+                </p>
+                <p>
+                    Depuis 2019, j'anime le Laboratoire « Corps, Art & Mouvement » —
+                    des ateliers intimistes qui croisent céramique, danse, arts martiaux
+                    et pratiques contemplatives. Un lieu de transformation douce.
+                </p>
+                <p style="font-size:0.8rem; font-style:italic; color:var(--color-accent-warm); margin-top:0.5rem;">
+                    Nombre de places strictement limité. Inscription sur candidature.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRINCIPES -->
+    <section class="section" style="padding-top:0; padding-bottom:3rem;">
+        <div class="cours__features">
+            <div class="cours__feature reveal">
+                <div class="cours__feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+                <h4>Intimité</h4>
+                <p>6 participants maximum pour un véritable échange</p>
+            </div>
+            <div class="cours__feature reveal">
+                <div class="cours__feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+                <h4>Temps long</h4>
+                <p>De la lenteur naît l'attention, de l'attention naît la présence</p>
+            </div>
+            <div class="cours__feature reveal">
+                <div class="cours__feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <h4>Pluridisciplinaire</h4>
+                <p>Céramique, danse, arts martiaux, contemplation</p>
+            </div>
+            <div class="cours__feature reveal">
+                <div class="cours__feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+                <h4>Sans prérequis</h4>
+                <p>L'essentiel est la curiosité et la disponibilité intérieure</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANDE PHOTO -->
+    <div class="shop__fullbleed" style="height:35vh; min-height:220px;">
+        <img src="images/displacements-2.jpg" alt="Paysage japonais — Rivière et montagnes à Kyoto">
+    </div>
+
+    <!-- FORMULES -->
+    <section class="section section--noir">
+        <div class="section__header reveal" style="text-align:center;">
+            <p class="section__label">Expériences</p>
+            <h2 class="section__title">Choisissez votre immersion</h2>
+            <div class="section__line" style="margin-left:auto; margin-right:auto; background-color:var(--color-accent-warm);"></div>
+        </div>
+        <div class="cours__cards">
+            <div class="cours__card reveal" style="background-color:var(--color-dark-warm); border:1px solid rgba(248,247,245,0.06);">
+                <div class="cours__card-visual" style="overflow:hidden;">
+                    <img src="images/on-process-3.jpg" alt="Outils de l'atelier céramique" style="width:100%; height:100%; object-fit:cover;">
+                    <span class="cours__card-badge">Initiation</span>
+                </div>
+                <div class="cours__card-body">
+                    <h3 class="cours__card-title" style="color:rgba(248,247,245,0.9);">Sculpter la matière</h3>
+                    <p class="cours__card-desc" style="color:rgba(248,247,245,0.45);">Initiation à la céramique dans l'esprit du wabi-sabi. Tournage, modelage, relation intime à la terre. Inspiré de l'atelier conçu pour l'Institut Giacometti.</p>
+                    <div class="cours__card-details" style="border-color:rgba(248,247,245,0.08);">
+                        <div class="cours__card-detail" style="color:rgba(248,247,245,0.4);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>3 heures</span></div>
+                        <div class="cours__card-detail" style="color:rgba(248,247,245,0.4);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>6 pers. max</span></div>
+                    </div>
+                    <div class="cours__places-bar" data-fill="50"><div class="cours__places-fill"></div></div>
+                    <span class="cours__places-text">Places disponibles</span>
+                    <p class="cours__card-price" style="margin-top:1rem;">120 € <small>/ personne</small></p>
+                    <a href="#inscription" class="btn btn--ghost" style="width:100%;">Réserver</a>
+                </div>
+            </div>
+
+            <div class="cours__card reveal" style="background-color:var(--color-dark-warm); border:1px solid rgba(248,247,245,0.06);">
+                <div class="cours__card-visual" style="overflow:hidden;">
+                    <img src="images/camille-portrait-1.jpg" alt="Camille Cosson — Corps, Art & Mouvement" style="width:100%; height:100%; object-fit:cover;">
+                    <span class="cours__card-badge" style="background-color:var(--color-accent-warm);">Immersion</span>
+                </div>
+                <div class="cours__card-body">
+                    <h3 class="cours__card-title" style="color:rgba(248,247,245,0.9);">Corps, Art & Mouvement</h3>
+                    <p class="cours__card-desc" style="color:rgba(248,247,245,0.45);">Laboratoire régulier mêlant pratiques corporelles et plastiques. Danse, arts martiaux, qi gong. Un espace d'écoutes, de perceptions et de transformations.</p>
+                    <div class="cours__card-details" style="border-color:rgba(248,247,245,0.08);">
+                        <div class="cours__card-detail" style="color:rgba(248,247,245,0.4);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>2h30 / séance</span></div>
+                        <div class="cours__card-detail" style="color:rgba(248,247,245,0.4);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg><span>Hebdomadaire</span></div>
+                    </div>
+                    <div class="cours__places-bar" data-fill="75"><div class="cours__places-fill"></div></div>
+                    <span class="cours__places-text">Dernières places</span>
+                    <p class="cours__card-price" style="margin-top:1rem;">Sur candidature <small>/ trimestre</small></p>
+                    <a href="#inscription" class="btn btn--accent" style="width:100%;">Candidater</a>
+                </div>
+            </div>
+
+            <div class="cours__card reveal" style="background-color:var(--color-dark-warm); border:1px solid rgba(248,247,245,0.06);">
+                <div class="cours__card-visual" style="overflow:hidden;">
+                    <img src="images/on-process-4.jpg" alt="Céramique dans la nature — Workshop" style="width:100%; height:100%; object-fit:cover;">
+                    <span class="cours__card-badge">Sur mesure</span>
+                </div>
+                <div class="cours__card-body">
+                    <h3 class="cours__card-title" style="color:rgba(248,247,245,0.9);">Workshop / Projet éducatif</h3>
+                    <p class="cours__card-desc" style="color:rgba(248,247,245,0.45);">Ateliers conçus sur mesure pour institutions, festivals, résidences. Éducation artistique, médiation, workshops chorégraphiques. Une rencontre entre art et transmission.</p>
+                    <div class="cours__card-details" style="border-color:rgba(248,247,245,0.08);">
+                        <div class="cours__card-detail" style="color:rgba(248,247,245,0.4);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Durée variable</span></div>
+                        <div class="cours__card-detail" style="color:rgba(248,247,245,0.4);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Tous publics</span></div>
+                    </div>
+                    <p class="cours__card-price" style="margin-top:1rem;">Sur devis</p>
+                    <a href="#inscription" class="btn btn--ghost" style="width:100%;">Me contacter</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIEUX DE TRANSMISSION -->
+    <section class="section">
+        <div class="section__header reveal" style="text-align:center;">
+            <p class="section__label">Références</p>
+            <h2 class="section__title">Lieux de transmission</h2>
+            <div class="section__line" style="margin-left:auto; margin-right:auto;"></div>
+        </div>
+        <div class="cours__lieu-grid">
+            <div class="cours__lieu-card reveal">
+                <p>Institut Giacometti — « Sculpter la matière, sculpter le vide », atelier pédagogique itinérant, 2025</p>
+                <cite>Paris</cite>
+            </div>
+            <div class="cours__lieu-card reveal">
+                <p>Holland Festival — Workshop autour de la pièce <em>On Time</em> d'Ola Maciejewska, 2025</p>
+                <cite>Amsterdam, NL</cite>
+            </div>
+            <div class="cours__lieu-card reveal">
+                <p>Centre National de la Danse — Workshops, Festival Camping, outils pour l'improvisation, 2021–2023</p>
+                <cite>Pantin</cite>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSCRIPTION -->
+    <section class="section section--stone" id="inscription">
+        <div class="inscription">
+            <div class="section__header reveal" style="text-align:center;">
+                <p class="section__label">Inscription</p>
+                <h2 class="section__title">Rejoindre l'expérience</h2>
+                <div class="section__line" style="margin-left:auto; margin-right:auto;"></div>
+            </div>
+            <div class="inscription__grid">
+                <div class="reveal">
+                    <h3>Comment participer</h3>
+                    <p>Les ateliers ont lieu à Paris et en Île-de-France. Aucune expérience préalable n'est requise — l'essentiel est la curiosité, la disponibilité, et l'envie de ralentir.</p>
+                    <div style="display:flex; flex-direction:column; gap:0.8rem; margin-top:1rem;">
+                        <div style="display:flex; align-items:center; gap:0.6rem;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:16px; height:16px; color:var(--color-accent-warm); flex-shrink:0;"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            <span style="font-size:0.85rem;">cosson.camille@gmail.com</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:0.6rem;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:16px; height:16px; color:var(--color-accent-warm); flex-shrink:0;"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span style="font-size:0.85rem;">Paris & Île-de-France</span>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact__form reveal" id="form-inscription"
+                      action="https://formspree.io/f/VOTRE_ID_FORMSPREE"
+                      method="POST">
+                    <input type="hidden" name="_subject" value="Inscription atelier — camillecosson.fr">
+                    <input type="hidden" name="_next" value="merci.html">
+                    <div class="form__row">
+                        <div class="form__group"><label for="c-name">Nom</label><input type="text" id="c-name" name="nom" placeholder="Votre nom" required></div>
+                        <div class="form__group"><label for="c-email">Email</label><input type="email" id="c-email" name="email" placeholder="votre@email.com" required></div>
+                    </div>
+                    <div class="form__group"><label for="c-type">Atelier souhaité</label>
+                        <select id="c-type" name="atelier" required>
+                            <option value="">— Sélectionnez —</option>
+                            <option>Sculpter la matière — Initiation (120 €)</option>
+                            <option>Corps, Art & Mouvement — Immersion (sur candidature)</option>
+                            <option>Workshop / Projet sur mesure</option>
+                        </select>
+                    </div>
+                    <div class="form__group"><label for="c-msg">Quelques mots sur vous</label><textarea id="c-msg" name="message" placeholder="Votre parcours, ce qui vous attire, vos disponibilités..."></textarea></div>
+                    <!-- Honeypot anti-spam -->
+                    <input type="text" name="_gotcha" style="display:none">
+                    <button type="submit" class="btn btn--accent">Envoyer ma candidature</button>
+                    <p class="form__success" id="inscription-success" style="display:none; color:#7A9E7E; font-size:0.85rem; margin-top:0.8rem;">
+                        ✓ Candidature reçue. Camille vous répondra dans les meilleurs délais.
+                    </p>
+                </form>
+                <!-- Paiement Stripe pour atelier Initiation -->
+                <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--color-line);">
+                    <p style="font-size:0.8rem; color:var(--color-text-light); margin-bottom:0.8rem; font-style:italic;">
+                        Pour réserver directement l'atelier « Sculpter la matière » (120 €) :
+                    </p>
+                    <a href="https://buy.stripe.com/VOTRE_LIEN_ATELIER" class="btn btn--primary stripe-btn" style="display:inline-flex;" target="_blank" rel="noopener">
+                        Payer et réserver — 120 €
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__top">
+                <div class="footer__brand"><span class="footer__logo">Camille Cosson</span><p class="footer__tagline">Arts plastiques & visuels</p></div>
+                <ul class="footer__links"><li><a href="index.html">Travail</a></li><li><a href="parcours.html">Parcours</a></li><li><a href="boutique.html">Acquérir</a></li><li><a href="cours.html">Ateliers</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+            </div>
+            <div class="footer__bottom"><span class="footer__copy">&copy; 2026 Camille Cosson.</span><span class="footer__credits">Mentions légales</span></div>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+</body>
+</html>

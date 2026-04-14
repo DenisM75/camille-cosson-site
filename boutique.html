@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Camille Cosson — Acquérir. Tirages photographiques argentiques en édition limitée, pièces céramiques uniques et créations sur commande.">
+    <title>Acquérir — Camille Cosson</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Sans+JP:wght@200;300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="nav scrolled" id="nav">
+        <a href="index.html" class="nav__logo">Camille <span>Cosson</span></a>
+        <ul class="nav__links" id="navLinks">
+            <li><a href="index.html">Travail</a></li>
+            <li><a href="parcours.html">Parcours</a></li>
+            <li><a href="boutique.html" class="nav__link--active">Acquérir</a></li>
+            <li><a href="cours.html">Ateliers</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <!-- HERO IMMERSIF -->
+    <div class="shop__fullbleed">
+        <img src="images/potters-hands-1.jpg" alt="The potter's hands — Double exposition argentique" loading="eager">
+        <div class="shop__fullbleed-text">
+            <p>Acquérir</p>
+            <h3>Chaque œuvre porte la trace du temps</h3>
+        </div>
+    </div>
+
+    <!-- INTRO -->
+    <section class="section">
+        <div class="shop__intro reveal">
+            <div class="shop__intro-text">
+                <h3>Vivre avec <em>l'œuvre</em></h3>
+                <p>Accueillir une pièce de Camille Cosson, c'est inviter dans son quotidien un fragment de silence, de matière et de temps suspendu. Photographies argentiques tirées en édition strictement limitée, céramiques façonnées à la main — chaque œuvre est accompagnée d'un certificat d'authenticité signé.</p>
+                <p style="font-size:0.8rem; font-style:italic; color:var(--color-accent-warm); margin-top:0.5rem;">Pièces disponibles sur rendez-vous à l'atelier ou sur demande.</p>
+            </div>
+            <div style="aspect-ratio:4/5; overflow:hidden;">
+                <img src="images/on-process-ceramiques.jpg" alt="Céramiques — On Process, installation" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+        </div>
+    </section>
+
+    <!-- ONGLETS -->
+    <section class="section" style="padding-top:0;">
+        <div class="shop__tabs reveal">
+            <button class="shop__tab active" data-tab="tirages">Tirages argentiques</button>
+            <button class="shop__tab" data-tab="ceramiques">Céramiques</button>
+            <button class="shop__tab" data-tab="sur-commande">Sur mesure</button>
+        </div>
+
+        <!-- Tirages -->
+        <div class="shop__grid shop__panel" id="tirages" style="display:grid;">
+            <div class="shop__card reveal">
+                <div class="shop__card-image"><img src="images/rves-2.jpg" alt="R'ves — Feuilles et gouttes, tirage argentique" loading="lazy"></div>
+                <div class="shop__card-body">
+                    <span class="shop__badge shop__badge--available">Éd. limitée · 5 ex.</span>
+                    <span class="shop__card-tag">Photographie argentique</span>
+                    <h3 class="shop__card-title">R'ves</h3>
+                    <p class="shop__card-desc">Tirage argentique sur papier baryté. 30 × 40 cm. Série de 2021. Signé et numéroté.</p>
+                    <p class="shop__card-price">À partir de 250 €</p>
+                    <!-- Stripe Checkout — remplacer VOTRE_LIEN par le Payment Link Stripe -->
+                    <a href="https://buy.stripe.com/VOTRE_LIEN_RVES" class="btn btn--accent stripe-btn" style="width:100%; text-align:center; margin-bottom:0.5rem;" target="_blank" rel="noopener">
+                        Acheter — 250 €
+                    </a>
+                    <a href="#commande" class="btn btn--outline" style="width:100%;">Poser une question</a>
+                </div>
+            </div>
+            <div class="shop__card reveal">
+                <div class="shop__card-image"><img src="images/plis-du-temps-3.jpg" alt="Les plis du temps — Strates géologiques" loading="lazy"></div>
+                <div class="shop__card-body">
+                    <span class="shop__badge shop__badge--available">Éd. limitée · 5 ex.</span>
+                    <span class="shop__card-tag">Photographie argentique</span>
+                    <h3 class="shop__card-title">Les plis du temps</h3>
+                    <p class="shop__card-desc">Série 2021-2024. Textures géologiques et minérales captées en argentique. 40 × 50 cm.</p>
+                    <p class="shop__card-price">À partir de 320 €</p>
+                    <a href="https://buy.stripe.com/VOTRE_LIEN_PLIS" class="btn btn--accent stripe-btn" style="width:100%; text-align:center; margin-bottom:0.5rem;" target="_blank" rel="noopener">
+                        Acheter — 320 €
+                    </a>
+                    <a href="#commande" class="btn btn--outline" style="width:100%;">Poser une question</a>
+                </div>
+            </div>
+            <div class="shop__card reveal">
+                <div class="shop__card-image"><img src="images/portrait-arbre.jpg" alt="Portrait I — Arbre solitaire dans la brume" loading="lazy"></div>
+                <div class="shop__card-body">
+                    <span class="shop__badge shop__badge--available">Éd. limitée · 3 ex.</span>
+                    <span class="shop__card-tag">Photographie argentique</span>
+                    <h3 class="shop__card-title">Portrait I</h3>
+                    <p class="shop__card-desc">Noir et blanc sur papier baryté. 50 × 60 cm. 2025. Tirage d'art signé et numéroté.</p>
+                    <p class="shop__card-price">À partir de 400 €</p>
+                    <a href="https://buy.stripe.com/VOTRE_LIEN_PORTRAIT" class="btn btn--accent stripe-btn" style="width:100%; text-align:center; margin-bottom:0.5rem;" target="_blank" rel="noopener">
+                        Acheter — 400 €
+                    </a>
+                    <a href="#commande" class="btn btn--outline" style="width:100%;">Poser une question</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Céramiques -->
+        <div class="shop__grid shop__panel" id="ceramiques" style="display:none;">
+            <div class="shop__card reveal">
+                <div class="shop__card-image"><img src="images/atelier-tour.jpg" alt="Pièces céramiques tournées — Kyoto" loading="lazy"></div>
+                <div class="shop__card-body">
+                    <span class="shop__badge">Pièce unique</span>
+                    <span class="shop__card-tag">Céramique · Grès · Kyoto</span>
+                    <h3 class="shop__card-title">Série Kyoto</h3>
+                    <p class="shop__card-desc">Bols et tasses nés d'un geste lent, tournés à KCUA. Émaux naturels, cuisson au four à bois. Chaque pièce est unique et irréductible.</p>
+                    <p class="shop__card-price">Sur demande</p>
+                    <a href="#commande" class="btn btn--outline" style="width:100%;">Contacter l'atelier</a>
+                </div>
+            </div>
+            <div class="shop__card reveal">
+                <div class="shop__card-image"><img src="images/on-process-1.jpg" alt="On Process — Céramique dans la cascade" loading="lazy"></div>
+                <div class="shop__card-body">
+                    <span class="shop__badge">Performance · Pièce unique</span>
+                    <span class="shop__card-tag">Céramique · Installation</span>
+                    <h3 class="shop__card-title">On Process, In progress</h3>
+                    <p class="shop__card-desc">Pièces tournées en continu lors de la performance éponyme. Chaque forme est le témoin d'un instant de création.</p>
+                    <p class="shop__card-price">Sur demande</p>
+                    <a href="#commande" class="btn btn--outline" style="width:100%;">Contacter l'atelier</a>
+                </div>
+            </div>
+            <div class="shop__card reveal">
+                <div class="shop__card-image"><img src="images/on-process-4.jpg" alt="Céramique dans la nature" loading="lazy"></div>
+                <div class="shop__card-body">
+                    <span class="shop__badge">Nature · Pièce unique</span>
+                    <span class="shop__card-tag">Céramique · Plein air</span>
+                    <h3 class="shop__card-title">Pièces éphémères</h3>
+                    <p class="shop__card-desc">Objets façonnés puis déposés dans le paysage. Certaines pièces sont disponibles — d'autres n'existent plus qu'en image.</p>
+                    <p class="shop__card-price">Sur demande</p>
+                    <a href="#commande" class="btn btn--outline" style="width:100%;">Contacter l'atelier</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sur commande -->
+        <div class="shop__grid shop__panel" id="sur-commande" style="display:none;">
+            <div class="shop__card reveal" style="grid-column: span 3;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; min-height:360px;">
+                    <div style="overflow:hidden;">
+                        <img src="images/potters-hands-3.jpg" alt="Mains modelant l'argile" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="shop__card-body" style="display:flex; flex-direction:column; justify-content:center; padding:3rem;">
+                        <span class="shop__card-tag">Création sur mesure</span>
+                        <h3 class="shop__card-title" style="font-size:1.6rem; margin-bottom:1rem;">Votre projet, notre dialogue</h3>
+                        <p class="shop__card-desc" style="max-width:420px; margin-bottom:1.5rem;">Tirage spécifique, pièce céramique pour un lieu précis, projet d'installation ou collaboration artistique — chaque commande naît d'un échange. Décrivez votre vision, je vous recontacte pour en dessiner les contours.</p>
+                        <a href="#commande" class="btn btn--accent" style="align-self:flex-start;">Initier un échange</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANDE PHOTO PLEIN CADRE -->
+    <div class="shop__fullbleed" style="height:40vh; min-height:260px;">
+        <img src="images/plis-du-temps-1.jpg" alt="Les plis du temps — Texture minérale">
+    </div>
+
+    <!-- FORMULAIRE -->
+    <section class="section section--noir" id="commande">
+        <div class="order-section" style="border-top:none; padding-top:0; margin-top:0;">
+            <div class="section__header reveal">
+                <p class="section__label">Demande privée</p>
+                <h2 class="section__title">Formulaire d'acquisition</h2>
+                <div class="section__line" style="background-color:var(--color-accent-warm);"></div>
+            </div>
+            <div class="order-section__grid">
+                <div class="reveal">
+                    <h3 style="color:rgba(248,247,245,0.9);">Un processus sur mesure</h3>
+                    <p style="color:rgba(248,247,245,0.55);">Chaque acquisition débute par un échange personnel. Je vous recontacte sous 48 heures pour discuter des détails, confirmer les disponibilités et convenir des modalités.</p>
+                    <div style="display:flex; flex-direction:column; gap:1.4rem; margin-top:1.5rem;">
+                        <div style="display:flex; gap:1rem; align-items:flex-start;">
+                            <span style="font-family:var(--font-heading); font-size:1.4rem; color:var(--color-accent-warm); font-weight:300;">01</span>
+                            <div><strong style="font-size:0.8rem; color:rgba(248,247,245,0.7); letter-spacing:0.05em;">Votre souhait</strong><br><span style="font-size:0.78rem; color:rgba(248,247,245,0.4);">Décrivez l'œuvre qui vous touche ou votre projet.</span></div>
+                        </div>
+                        <div style="display:flex; gap:1rem; align-items:flex-start;">
+                            <span style="font-family:var(--font-heading); font-size:1.4rem; color:var(--color-accent-warm); font-weight:300;">02</span>
+                            <div><strong style="font-size:0.8rem; color:rgba(248,247,245,0.7); letter-spacing:0.05em;">Dialogue</strong><br><span style="font-size:0.78rem; color:rgba(248,247,245,0.4);">Nous affinons ensemble les détails et les possibles.</span></div>
+                        </div>
+                        <div style="display:flex; gap:1rem; align-items:flex-start;">
+                            <span style="font-family:var(--font-heading); font-size:1.4rem; color:var(--color-accent-warm); font-weight:300;">03</span>
+                            <div><strong style="font-size:0.8rem; color:rgba(248,247,245,0.7); letter-spacing:0.05em;">L'œuvre vous rejoint</strong><br><span style="font-size:0.78rem; color:rgba(248,247,245,0.4);">Envoi soigné avec certificat d'authenticité signé.</span></div>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact__form reveal" id="form-acquisition"
+                      action="https://formspree.io/f/VOTRE_ID_FORMSPREE"
+                      method="POST"
+                      style="--form-border: rgba(248,247,245,0.12); --form-text: rgba(248,247,245,0.7);">
+                    <input type="hidden" name="_subject" value="Demande d'acquisition — camillecosson.fr">
+                    <input type="hidden" name="_next" value="merci.html">
+                    <div class="form__row">
+                        <div class="form__group"><label for="o-name" style="color:rgba(248,247,245,0.4);">Nom</label><input type="text" id="o-name" name="nom" placeholder="Votre nom" required style="border-color:rgba(248,247,245,0.12); color:rgba(248,247,245,0.85); background:transparent;"></div>
+                        <div class="form__group"><label for="o-email" style="color:rgba(248,247,245,0.4);">Email</label><input type="email" id="o-email" name="email" placeholder="votre@email.com" required style="border-color:rgba(248,247,245,0.12); color:rgba(248,247,245,0.85); background:transparent;"></div>
+                    </div>
+                    <div class="form__group"><label for="o-type" style="color:rgba(248,247,245,0.4);">Type de demande</label><select id="o-type" name="type_demande" style="border-color:rgba(248,247,245,0.12); color:rgba(248,247,245,0.85); background:var(--color-dark);"><option value="">— Sélectionnez —</option><option>Tirage argentique</option><option>Pièce céramique</option><option>Création sur mesure</option><option>Autre</option></select></div>
+                    <div class="form__group"><label for="o-ref" style="color:rgba(248,247,245,0.4);">Référence / Œuvre</label><input type="text" id="o-ref" name="reference_oeuvre" placeholder="Ex : Les plis du temps, Portrait I..." style="border-color:rgba(248,247,245,0.12); color:rgba(248,247,245,0.85); background:transparent;"></div>
+                    <div class="form__group"><label for="o-msg" style="color:rgba(248,247,245,0.4);">Message</label><textarea id="o-msg" name="message" placeholder="Votre projet, vos questions..." required style="border-color:rgba(248,247,245,0.12); color:rgba(248,247,245,0.85); background:transparent;"></textarea></div>
+                    <!-- Honeypot anti-spam -->
+                    <input type="text" name="_gotcha" style="display:none">
+                    <button type="submit" class="btn btn--accent">Envoyer ma demande</button>
+                    <p class="form__success" id="acquisition-success" style="display:none; color:#7A9E7E; font-size:0.85rem; margin-top:0.8rem;">
+                        ✓ Demande envoyée. Camille vous contactera sous 48h.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__top">
+                <div class="footer__brand"><span class="footer__logo">Camille Cosson</span><p class="footer__tagline">Arts plastiques & visuels</p></div>
+                <ul class="footer__links"><li><a href="index.html">Travail</a></li><li><a href="parcours.html">Parcours</a></li><li><a href="boutique.html">Acquérir</a></li><li><a href="cours.html">Ateliers</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+            </div>
+            <div class="footer__bottom"><span class="footer__copy">&copy; 2026 Camille Cosson.</span><span class="footer__credits">Mentions légales</span></div>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+</body>
+</html>

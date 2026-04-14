@@ -1,0 +1,76 @@
+# ============================================================
+# NETLIFY — Configuration de déploiement
+# camillecosson.fr
+# ============================================================
+
+[build]
+  # Site statique : pas de commande de build, tout est déjà prêt
+  publish = "."
+
+# ============================================================
+# EN-TÊTES DE SÉCURITÉ (appliqués à toutes les pages)
+# ============================================================
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Protection contre le clickjacking
+    X-Frame-Options = "DENY"
+    # Protection XSS
+    X-XSS-Protection = "1; mode=block"
+    # Pas de sniffing de type MIME
+    X-Content-Type-Options = "nosniff"
+    # Référent minimal
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Autorisations caméra/micro/géoloc désactivées
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# En-têtes spécifiques pour les images (cache long)
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# En-têtes pour le CSS et JS (cache moyen)
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# ============================================================
+# REDIRECTIONS
+# ============================================================
+
+# Forcer HTTPS
+[[redirects]]
+  from = "http://camillecosson.fr/*"
+  to = "https://camillecosson.fr/:splat"
+  status = 301
+  force = true
+
+# www → sans www
+[[redirects]]
+  from = "https://www.camillecosson.fr/*"
+  to = "https://camillecosson.fr/:splat"
+  status = 301
+  force = true
+
+# Page 404 personnalisée
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 404
+
+# ============================================================
+# NETLIFY IDENTITY (pour le CMS Decap)
+# Activer dans le dashboard Netlify : Site settings > Identity
+# ============================================================
+
+# ============================================================
+# FORMULAIRES NETLIFY (alternative à Formspree — optionnel)
+# Pour activer : ajouter data-netlify="true" sur les <form>
+# ============================================================
